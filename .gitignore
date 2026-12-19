@@ -1,12 +1,18 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
 # compiled output
-/dist
+dist/
 /tmp
 /out-tsc
+*.tsbuildinfo
 
 # dependencies
-/node_modules
+node_modules/
+
+# environment
+.env
+.env.*
+!.env.example
 
 # IDEs and editors
 /.idea

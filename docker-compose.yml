@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    ports:
+      - "${PGPORT:-5433}:5432"
+    environment:
+      POSTGRES_USER: netrace
+      POSTGRES_PASSWORD: netrace
+      POSTGRES_DB: netrace_dev
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro,z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netrace -d netrace_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
