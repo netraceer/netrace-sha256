@@ -1,8 +1,14 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler, type Express } from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import helmet from 'helmet';
 import { healthRouter } from './routes/health.js';
 import { lineagesRouter } from './routes/lineages.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const FRONTEND_DIST_DIR = path.resolve(__dirname, '../../frontend/dist');
 
 export function createApp(): Express {
   const app = express();
@@ -13,6 +19,18 @@ export function createApp(): Express {
 
   app.use('/api/health', healthRouter);
   app.use('/api', lineagesRouter);
+
+  if (fs.existsSync(FRONTEND_DIST_DIR)) {
+    const indexHtmlPath = path.join(FRONTEND_DIST_DIR, 'index.html');
+    app.use(express.static(FRONTEND_DIST_DIR));
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path === '/api' || req.path.startsWith('/api/')) {
+        next();
+        return;
+      }
+      res.sendFile(indexHtmlPath);
+    });
+  }
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
