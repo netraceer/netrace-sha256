@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #111112;
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 68%, rgba(86, 65, 52, 0.24), transparent 72%),
+      radial-gradient(ellipse 65% 35% at 22% 58%, rgba(62, 54, 58, 0.2), transparent 70%),
+      radial-gradient(ellipse 65% 35% at 78% 62%, rgba(74, 58, 48, 0.18), transparent 70%),
+      linear-gradient(180deg, #0e0e10 0%, #141315 55%, #0d0d0f 100%);
+    background-attachment: fixed;
+  }
+}

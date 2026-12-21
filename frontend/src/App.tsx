@@ -41,14 +41,12 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+    <div className="min-h-screen text-[#e3e3e3]">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#111112]/70 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-xl font-bold tracking-tight text-cyan-400">
-              netrace
-            </span>
-            <span className="hidden text-xs text-zinc-500 sm:inline">
+            <span className="text-lg font-semibold tracking-tight text-[#f0f0f0]">netrace</span>
+            <span className="hidden text-xs text-neutral-400 sm:inline">
               Live playable project lineages
             </span>
           </div>
@@ -56,32 +54,32 @@ export function App() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="cursor-pointer bg-cyan-400 px-3.5 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-cyan-300"
+            className="cursor-pointer rounded-full bg-[#3b5ee8] px-4 py-2 text-sm font-medium text-white shadow-sm shadow-[#3b5ee8]/25 transition-colors hover:bg-[#4b6cf0]"
           >
             + Submit Project
           </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
+      <main className="mx-auto max-w-5xl px-5 py-10">
         {loading && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((slot) => (
               <div
                 key={slot}
-                className="h-40 animate-pulse border border-zinc-800 bg-zinc-900/50"
+                className="h-44 animate-pulse rounded-3xl border border-white/[0.06] bg-[#1c1d20]/60"
               />
             ))}
           </div>
         )}
 
         {!loading && error && (
-          <div className="border border-red-500/40 bg-red-950/40 p-6 text-center">
+          <div className="rounded-3xl border border-red-400/25 bg-[#1c1d20]/80 p-8 text-center backdrop-blur-md">
             <p className="text-sm text-red-200">{error}</p>
             <button
               type="button"
               onClick={() => void loadFeed()}
-              className="mt-4 cursor-pointer border border-red-400/50 px-4 py-1.5 text-sm text-red-100 hover:bg-red-900/50"
+              className="mt-4 cursor-pointer rounded-full border border-white/[0.1] bg-white/[0.06] px-4 py-1.5 text-sm font-medium text-neutral-200 transition-colors hover:bg-white/[0.12] hover:text-white"
             >
               Retry
             </button>
@@ -89,12 +87,12 @@ export function App() {
         )}
 
         {!loading && !error && items.length === 0 && (
-          <div className="border border-dashed border-zinc-800 p-12 text-center">
-            <p className="text-sm text-zinc-400">No projects yet — submit Gen 1</p>
+          <div className="rounded-3xl border border-white/[0.08] bg-[#1c1d20]/65 p-14 text-center backdrop-blur-md">
+            <p className="text-sm text-neutral-400">No projects yet — submit Gen 1</p>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="mt-4 cursor-pointer bg-cyan-400 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-cyan-300"
+              className="mt-5 cursor-pointer rounded-full bg-[#3b5ee8] px-5 py-2 text-sm font-medium text-white shadow-sm shadow-[#3b5ee8]/25 transition-colors hover:bg-[#4b6cf0]"
             >
               + Submit Project
             </button>
@@ -103,7 +101,7 @@ export function App() {
 
         {!loading && !error && items.length > 0 && (
           <section aria-label="Project feed">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item) => (
                 <FeedCard key={item.lineageId} item={item} onPlay={setActiveDemo} />
               ))}

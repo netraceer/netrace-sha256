@@ -52,24 +52,26 @@ export function SubmitDrawer({ onClose, onCreated }: SubmitDrawerProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Submit Gen 1 Project"
-      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-black/65 p-3 backdrop-blur-md sm:p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget && !submitting) {
           onClose();
         }
       }}
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+      <div className="flex h-full w-full max-w-md flex-col rounded-3xl border border-white/[0.1] bg-[#1a1b1e]/95 p-6 shadow-2xl shadow-black/60 backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-cyan-400">New Lineage</p>
-            <h2 className="mt-0.5 text-lg font-semibold text-zinc-100">Submit Gen 1 Project</h2>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+              New Lineage
+            </p>
+            <h2 className="mt-0.5 text-lg font-medium text-[#ececec]">Submit Gen 1 Project</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="cursor-pointer border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-zinc-500 hover:text-zinc-100 disabled:opacity-50"
+            className="cursor-pointer rounded-full border border-white/[0.08] bg-white/[0.05] px-3 py-1 text-xs font-medium text-neutral-300 transition-colors hover:bg-white/[0.1] hover:text-white disabled:opacity-50"
           >
             Close
           </button>
@@ -77,13 +79,13 @@ export function SubmitDrawer({ onClose, onCreated }: SubmitDrawerProps) {
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-1 flex-col gap-5">
           {formError && (
-            <div className="border border-red-500/40 bg-red-950/50 px-3 py-2 text-sm text-red-200">
+            <div className="rounded-2xl border border-red-400/25 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">
               {formError}
             </div>
           )}
 
           <div>
-            <label htmlFor="project-title" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="project-title" className="block text-sm font-medium text-neutral-200">
               Title
             </label>
             <input
@@ -93,15 +95,15 @@ export function SubmitDrawer({ onClose, onCreated }: SubmitDrawerProps) {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Neon Tunnel"
               required
-              className="mt-1.5 w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-cyan-400 focus:outline-none"
+              className="mt-2 w-full rounded-2xl border border-white/[0.09] bg-[#242529]/80 px-4 py-2.5 text-sm text-[#ececec] placeholder:text-neutral-500 transition-colors focus:border-[#4b6cf0]/70 focus:bg-[#27282d] focus:outline-none"
             />
             {fieldErrors.title?.[0] && (
-              <p className="mt-1 text-xs text-red-400">{fieldErrors.title[0]}</p>
+              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.title[0]}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="repo-url" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="repo-url" className="block text-sm font-medium text-neutral-200">
               Repository URL
             </label>
             <input
@@ -112,15 +114,15 @@ export function SubmitDrawer({ onClose, onCreated }: SubmitDrawerProps) {
               onChange={(e) => setRepoUrl(e.target.value)}
               placeholder="https://github.com/example/neon-tunnel"
               required
-              className="mt-1.5 w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-cyan-400 focus:outline-none"
+              className="mt-2 w-full rounded-2xl border border-white/[0.09] bg-[#242529]/80 px-4 py-2.5 text-sm text-[#ececec] placeholder:text-neutral-500 transition-colors focus:border-[#4b6cf0]/70 focus:bg-[#27282d] focus:outline-none"
             />
             {fieldErrors.repoUrl?.[0] && (
-              <p className="mt-1 text-xs text-red-400">{fieldErrors.repoUrl[0]}</p>
+              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.repoUrl[0]}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="demo-url" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="demo-url" className="block text-sm font-medium text-neutral-200">
               Live Demo URL
             </label>
             <input
@@ -131,31 +133,41 @@ export function SubmitDrawer({ onClose, onCreated }: SubmitDrawerProps) {
               onChange={(e) => setDemoUrl(e.target.value)}
               placeholder="https://example.github.io/neon-tunnel/"
               required
-              className="mt-1.5 w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-cyan-400 focus:outline-none"
+              className="mt-2 w-full rounded-2xl border border-white/[0.09] bg-[#242529]/80 px-4 py-2.5 text-sm text-[#ececec] placeholder:text-neutral-500 transition-colors focus:border-[#4b6cf0]/70 focus:bg-[#27282d] focus:outline-none"
             />
-            <p className="mt-1 text-xs text-zinc-500">
-              Accepts <code className="text-zinc-400">https://</code>,{' '}
-              <code className="text-zinc-400">http://localhost</code>, or{' '}
-              <code className="text-zinc-400">/demos/&lt;slug&gt;.html</code>.
+            <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+              Accepts{' '}
+              <code className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] text-neutral-300">
+                https://
+              </code>
+              ,{' '}
+              <code className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] text-neutral-300">
+                http://localhost
+              </code>
+              , or{' '}
+              <code className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] text-neutral-300">
+                /demos/&lt;slug&gt;.html
+              </code>
+              .
             </p>
             {fieldErrors.demoUrl?.[0] && (
-              <p className="mt-1 text-xs text-red-400">{fieldErrors.demoUrl[0]}</p>
+              <p className="mt-1.5 text-xs text-red-300">{fieldErrors.demoUrl[0]}</p>
             )}
           </div>
 
-          <div className="mt-auto flex items-center justify-end gap-2 border-t border-zinc-800 pt-4">
+          <div className="mt-auto flex items-center justify-end gap-2.5 border-t border-white/[0.07] pt-4">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="cursor-pointer border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:border-zinc-500 hover:text-zinc-100 disabled:opacity-50"
+              className="cursor-pointer rounded-full border border-white/[0.08] bg-white/[0.04] px-4 py-2 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/[0.09] hover:text-white disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="cursor-pointer bg-cyan-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="cursor-pointer rounded-full bg-[#3b5ee8] px-5 py-2 text-sm font-medium text-white shadow-sm shadow-[#3b5ee8]/25 transition-colors hover:bg-[#4b6cf0] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Submitting...' : 'Submit Gen 1'}
             </button>
