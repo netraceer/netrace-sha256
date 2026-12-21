@@ -48,7 +48,7 @@ export function FeedCard({ item, onPlay }: FeedCardProps) {
           rel="noopener noreferrer"
           className="rounded-full border border-white/[0.09] bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-neutral-300 transition-colors hover:border-white/[0.18] hover:bg-white/[0.08] hover:text-white"
         >
-          Repo ↗
+          Repo
         </a>
       </div>
     </article>

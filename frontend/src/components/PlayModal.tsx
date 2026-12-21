@@ -45,7 +45,7 @@ export function PlayModal({ item, onClose }: PlayModalProps) {
               rel="noopener noreferrer"
               className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-neutral-300 transition-colors hover:border-white/[0.16] hover:bg-white/[0.09] hover:text-white"
             >
-              Repo ↗
+              Repo
             </a>
             <a
               href={item.demoUrl}
@@ -53,7 +53,7 @@ export function PlayModal({ item, onClose }: PlayModalProps) {
               rel="noopener noreferrer"
               className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-neutral-300 transition-colors hover:border-white/[0.16] hover:bg-white/[0.09] hover:text-white"
             >
-              Open in New Tab ↗
+              Open in New Tab
             </a>
             <button
               type="button"
