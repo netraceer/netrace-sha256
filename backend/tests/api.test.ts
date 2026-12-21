@@ -28,6 +28,9 @@ describe('netrace walking skeleton API', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: 'ok', db: 'ok' });
+    expect(res.headers['content-security-policy']).toContain(
+      "frame-src 'self' https: http://localhost:* http://127.0.0.1:*",
+    );
   });
 
   it('returns 404 JSON for unknown routes', async () => {
