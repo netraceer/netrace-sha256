@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Drift</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #04070d; font-family: ui-monospace, monospace; }
+      canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+      .hud { position: fixed; left: 14px; bottom: 12px; color: #7dd3fc; font-size: 12px; opacity: 0.75; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div class="hud">ORBIT DRIFT · Move pointer to bend gravity · Click to pulse</div>
+    <script>
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const pointer = { x: 0, y: 0, active: false };
+      const particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        if (!pointer.active) { pointer.x = w / 2; pointer.y = h / 2; }
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 140; i++) {
+        const angle = (i / 140) * Math.PI * 2;
+        const radius = 90 + (i % 5) * 38;
+        particles.push({
+          x: w / 2 + Math.cos(angle) * radius,
+          y: h / 2 + Math.sin(angle) * radius,
+          vx: -Math.sin(angle) * 2.4,
+          vy: Math.cos(angle) * 2.4,
+          hue: 185 + (i % 45),
+        });
+      }
+
+      window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+      window.addEventListener('pointerleave', () => { pointer.active = false; });
+      window.addEventListener('pointerdown', (e) => {
+        for (const p of particles) {
+          const dx = p.x - e.clientX, dy = p.y - e.clientY;
+          const dist = Math.hypot(dx, dy) + 12;
+          p.vx += (dx / dist) * 5.2;
+          p.vy += (dy / dist) * 5.2;
+        }
+      });
+
+      function tick() {
+        ctx.fillStyle = 'rgba(4, 7, 13, 0.14)';
+        ctx.fillRect(0, 0, w, h);
+
+        const gx = pointer.active ? pointer.x : w / 2;
+        const gy = pointer.active ? pointer.y : h / 2;
+
+        ctx.beginPath();
+        ctx.arc(gx, gy, 10, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        for (const p of particles) {
+          const dx = gx - p.x, dy = gy - p.y;
+          const dist = Math.max(24, Math.hypot(dx, dy));
+          const force = 110 / (dist * dist);
+          p.vx = (p.vx + dx * force) * 0.992;
+          p.vy = (p.vy + dy * force) * 0.992;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.fillStyle = `hsl(${p.hue}, 95%, 65%)`;
+          ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    </script>
+  </body>
+</html>

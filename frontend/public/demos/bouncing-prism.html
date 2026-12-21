@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouncing Prism</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #05080f; font-family: ui-monospace, monospace; }
+      canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+      .hud { position: fixed; left: 14px; bottom: 12px; color: #5eead4; font-size: 12px; opacity: 0.78; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div class="hud">BOUNCING PRISM · Click anywhere to spawn shockwave pulses</div>
+    <script>
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const pulses = [];
+      const prisms = [];
+
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 18; i++) {
+        prisms.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 3.6,
+          vy: (Math.random() - 0.5) * 3.6,
+          r: 14 + (i % 4) * 7,
+          sides: 3 + (i % 4),
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.04,
+          hue: 160 + i * 11,
+        });
+      }
+
+      window.addEventListener('pointerdown', (e) => {
+        pulses.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.9 });
+        for (const p of prisms) {
+          const dx = p.x - e.clientX, dy = p.y - e.clientY;
+          const dist = Math.hypot(dx, dy) + 1;
+          if (dist < 260) {
+            const kick = (1 - dist / 260) * 6.5;
+            p.vx += (dx / dist) * kick;
+            p.vy += (dy / dist) * kick;
+          }
+        }
+      });
+
+      function drawPoly(p) {
+        ctx.beginPath();
+        for (let i = 0; i < p.sides; i++) {
+          const a = p.rot + (i / p.sides) * Math.PI * 2;
+          const px = p.x + Math.cos(a) * p.r, py = p.y + Math.sin(a) * p.r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `hsl(${p.hue}, 90%, 66%)`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      function tick() {
+        ctx.fillStyle = 'rgba(5, 8, 15, 0.22)';
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const pulse = pulses[i];
+          pulse.r += 7;
+          pulse.alpha *= 0.93;
+          ctx.beginPath();
+          ctx.arc(pulse.x, pulse.y, pulse.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(94, 234, 212, ${pulse.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          if (pulse.alpha < 0.03) pulses.splice(i, 1);
+        }
+
+        for (const p of prisms) {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          p.vx *= 0.996; p.vy *= 0.996;
+          if (p.x < p.r) { p.x = p.r; p.vx = Math.abs(p.vx); }
+          if (p.x > w - p.r) { p.x = w - p.r; p.vx = -Math.abs(p.vx); }
+          if (p.y < p.r) { p.y = p.r; p.vy = Math.abs(p.vy); }
+          if (p.y > h - p.r) { p.y = h - p.r; p.vy = -Math.abs(p.vy); }
+          drawPoly(p);
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    </script>
+  </body>
+</html>

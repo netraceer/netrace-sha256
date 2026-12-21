@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Synth Grid</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #070512; font-family: ui-monospace, monospace; }
+      canvas { display: block; width: 100%; height: 100%; }
+      .hud { position: fixed; left: 14px; bottom: 12px; color: #f0abfc; font-size: 12px; opacity: 0.8; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div class="hud">SYNTH GRID · Move mouse or ← → keys to steer</div>
+    <script>
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, steer = 0, targetSteer = 0, speed = 0.045, offset = 0;
+      const keys = { left: false, right: false };
+
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.addEventListener('pointermove', (e) => { targetSteer = (e.clientX / w - 0.5) * 2.2; });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+      });
+
+      function tick() {
+        if (keys.left) targetSteer = Math.max(-1.4, targetSteer - 0.06);
+        if (keys.right) targetSteer = Math.min(1.4, targetSteer + 0.06);
+        steer += (targetSteer - steer) * 0.08;
+        offset = (offset + speed) % 1;
+
+        const horizon = h * 0.44;
+        const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+        sky.addColorStop(0, '#070512');
+        sky.addColorStop(1, '#241046');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, horizon);
+
+        ctx.fillStyle = '#090616';
+        ctx.fillRect(0, horizon, w, h - horizon);
+
+        const sunX = w / 2 - steer * 70;
+        const sunGrad = ctx.createLinearGradient(0, horizon - 110, 0, horizon);
+        sunGrad.addColorStop(0, '#fde047');
+        sunGrad.addColorStop(1, '#ec4899');
+        ctx.beginPath();
+        ctx.arc(sunX, horizon - 26, Math.min(w, h) * 0.12, 0, Math.PI * 2);
+        ctx.fillStyle = sunGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.72)';
+        ctx.lineWidth = 1.25;
+        for (let i = -12; i <= 12; i++) {
+          const bx = w / 2 + (i - steer * 3) * (w * 0.14);
+          ctx.beginPath();
+          ctx.moveTo(w / 2 - steer * 45, horizon);
+          ctx.lineTo(bx, h);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(232, 121, 249, 0.65)';
+        for (let row = 0; row < 18; row++) {
+          const t = (row + offset) / 18;
+          const y = horizon + Math.pow(t, 2.3) * (h - horizon);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    </script>
+  </body>
+</html>
